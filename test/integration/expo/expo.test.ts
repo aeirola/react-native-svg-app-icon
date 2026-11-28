@@ -1,11 +1,10 @@
 import * as fse from "fs-extra";
 import * as path from "node:path";
-import { describe, it } from "vitest";
+import { describe, expect, it } from "vitest";
 
 import { cleanupTestOutputs } from "../../utils/cleanup";
 import { regex } from "arkregex";
 import { runExpo } from "../../utils/expo-runner";
-import { verifyGeneratedFiles } from "../../utils/file-comparison";
 
 describe("Expo integration tests", () => {
   const fixtureBaseDir = path.join(__dirname, "assets");
@@ -28,7 +27,7 @@ describe("Expo integration tests", () => {
 
   it("generates Android icons during prebuild", async () => {
     await runPrebuild("android");
-    await verifyGeneratedFiles(path.join(fixtureBaseDir, "android"), {
+    await expect(path.join(fixtureBaseDir, "android")).toMatchAssetDirSnapshot({
       imageThreshold: 0.1,
       filter: regex("^android/app/src/main/res/[^/]+/ic_launcher"),
     });
@@ -36,7 +35,7 @@ describe("Expo integration tests", () => {
 
   it.skipIf(process.platform === "win32")("generates iOS icons during prebuild", async () => {
     await runPrebuild("ios");
-    await verifyGeneratedFiles(path.join(fixtureBaseDir, "ios"), {
+    await expect(path.join(fixtureBaseDir, "ios")).toMatchAssetDirSnapshot({
       imageThreshold: 0.1,
       filter: regex("^ios/[^/]+/Images\\.xcassets/AppIcon\\.appiconset/"),
     });

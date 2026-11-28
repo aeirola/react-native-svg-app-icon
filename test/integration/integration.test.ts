@@ -4,7 +4,6 @@ import { beforeAll, describe, expect, it } from "vitest";
 
 import { cleanupTestOutputs } from "../utils/cleanup";
 import { runCli } from "../utils/cli-runner";
-import { verifyGeneratedFiles } from "../utils/file-comparison";
 
 describe("integration tests", () => {
   const fixturesPath = path.join(__dirname, "assets");
@@ -80,7 +79,7 @@ describe("integration tests", () => {
       );
     }
 
-    await verifyGeneratedFiles(fixtureDir, {
+    await expect(fixtureDir).toMatchAssetDirSnapshot({
       imageThreshold: imageThreshold,
       generatedAfter: generationStartTime,
     });

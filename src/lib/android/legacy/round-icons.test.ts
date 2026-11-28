@@ -1,12 +1,11 @@
 import * as input from "../../util/input";
 import * as path from "node:path";
-import { beforeAll, beforeEach, describe, it } from "vitest";
+import { beforeAll, beforeEach, describe, expect, it } from "vitest";
 import type { ResolvedConfig } from "../config";
 
 import { cleanupTestOutput } from "../../../../test/utils/cleanup";
 import { generateLegacyRoundIcons } from "./round-icons";
 import { makeContext } from "../../../../test/utils/context";
-import { verifyGeneratedFiles } from "../../../../test/utils/file-comparison";
 
 describe("android/legacy/round-icons", () => {
   const baseDir = path.join(__dirname, "round-icons.test.assets");
@@ -40,7 +39,7 @@ describe("android/legacy/round-icons", () => {
       // Files are generated and written to disk
     }
 
-    await verifyGeneratedFiles(baseDir, {
+    await expect(baseDir).toMatchAssetDir({
       imageThreshold: 0.03,
     });
   });

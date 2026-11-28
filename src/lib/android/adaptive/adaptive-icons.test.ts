@@ -1,12 +1,11 @@
 import * as input from "../../util/input";
 import * as path from "node:path";
-import { beforeAll, describe, it } from "vitest";
+import { beforeAll, describe, expect, it } from "vitest";
 import type { ResolvedConfig } from "../config";
 
 import { cleanupTestOutputs } from "../../../../test/utils/cleanup";
 import { generateAdaptiveIcons } from "./adaptive-icons";
 import { makeContext } from "../../../../test/utils/context";
-import { verifyGeneratedFiles } from "../../../../test/utils/file-comparison";
 
 describe("android/adaptive-icons", () => {
   const assetsPath = path.join(__dirname, "adaptive-icons.test.assets");
@@ -43,7 +42,7 @@ describe("android/adaptive-icons", () => {
       }
 
       // Verify XML files (vector drawables and adaptive icon manifests)
-      await verifyGeneratedFiles(baseDir);
+      await expect(baseDir).toMatchAssetDirSnapshot();
     });
 
     it("falls back to PNG when vector drawable conversion fails", async () => {
@@ -72,7 +71,7 @@ describe("android/adaptive-icons", () => {
       // Verify all generated files against expected
       // The expected directory contains both XML (for background vector drawable + manifests)
       // and PNG files (for foreground that failed vector conversion)
-      await verifyGeneratedFiles(baseDir, {
+      await expect(baseDir).toMatchAssetDirSnapshot({
         imageThreshold: 0.1,
       });
     });

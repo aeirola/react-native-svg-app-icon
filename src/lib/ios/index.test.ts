@@ -1,11 +1,10 @@
 import * as input from "../util/input";
 import * as path from "node:path";
 import { type IosConfig, generate } from "./index";
-import { beforeAll, beforeEach, describe, it } from "vitest";
+import { beforeAll, beforeEach, describe, expect, it } from "vitest";
 
 import { cleanupTestOutputs } from "../../../test/utils/cleanup";
 import { makeContext } from "../../../test/utils/context";
-import { verifyGeneratedFiles } from "../../../test/utils/file-comparison";
 
 describe("ios/index", () => {
   const assetsPath = path.join(__dirname, "index.test.assets");
@@ -44,7 +43,7 @@ describe("ios/index", () => {
         // Files are generated and written to disk
       }
 
-      await verifyGeneratedFiles(baseDir);
+      await expect(baseDir).toMatchAssetDirSnapshot();
     });
   });
 });

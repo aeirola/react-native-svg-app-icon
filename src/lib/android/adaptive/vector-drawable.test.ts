@@ -6,7 +6,6 @@ import type { ResolvedConfig } from "../config";
 import { cleanupTestOutput } from "../../../../test/utils/cleanup";
 import { generateVectorDrawable } from "./vector-drawable";
 import { makeContext } from "../../../../test/utils/context";
-import { verifyGeneratedFiles } from "../../../../test/utils/file-comparison";
 
 describe("android/vector-drawable", () => {
   const assetsPath = path.join(__dirname, "vector-drawable.test.assets");
@@ -43,7 +42,7 @@ describe("android/vector-drawable", () => {
         // Files are generated and written to disk
       }
 
-      await verifyGeneratedFiles(baseDir);
+      await expect(baseDir).toMatchAssetDirSnapshot();
     });
 
     it("uses strict mode to fail on unsupported SVG elements", async () => {
