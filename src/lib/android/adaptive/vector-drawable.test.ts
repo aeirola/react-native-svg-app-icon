@@ -42,7 +42,7 @@ describe("android/vector-drawable", () => {
         // Files are generated and written to disk
       }
 
-      await expect(baseDir).toMatchAssetDir();
+      await expect(baseDir).toMatchAssetDirSnapshot();
     });
 
     it("uses strict mode to fail on unsupported SVG elements", async () => {

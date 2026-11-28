@@ -11,9 +11,13 @@ Tests use **Vitest** with extended timeouts (`testTimeout: 60s`) for resource-in
 - `test/matchers/*.test.ts` - Custom matcher tests
 - `src/**/*.test.assets/` - Fixture directories for unit tests
 
+## Matchers (`test/matchers/`)
+
+- [asset-dir.ts](matchers/asset-dir.ts) - `await expect(baseDir).toMatchAssetDir(options)`: compares files in `output/` against `expected/`. PNGs use pixelmatch and generate visual diffs; JSON is compared by content and other files as exact text. Options include `imageThreshold`, `generatedAfter`, and `filter` (matched independently against forward-slash relative paths in `output/`, without modifying the regexp).
+- `await expect(baseDir).toMatchAssetDirSnapshot(options)` performs the same comparisons and follows Vitest snapshot update mode: `new` creates the expected directory only if it is missing, `all` replaces it with the selected output files, and `none` does not write expected files. Negation is not supported. These asset files are not tracked in Vitest's snapshot summary.
+
 ## Test Utilities (`test/utils/`)
 
-- [asset-dir.ts](matchers/asset-dir.ts) - `await expect(baseDir).toMatchAssetDir(options)`: compares files in `output/` against `expected/`. PNGs use pixelmatch and generate visual diffs; JSON is compared by content and other files as exact text. Options include `imageThreshold`, `generatedAfter`, and `filter` (matched against forward-slash relative paths in `output/`).
 - [sharpmatch.ts](utils/sharpmatch.ts) - Pixel-by-pixel image comparison using Sharp and pixelmatch. Generates diff PNG when `diffOutputPath` provided.
 - [command-runner.ts](utils/command-runner.ts) - `runCommand(command, args, options)`: runs a child process and captures stdout, stderr, and exit code.
 - [cli-runner.ts](utils/cli-runner.ts) - `runCli(args, options)`: spawns CLI as a separate Node process. Returns `{ stdout, stderr, exitCode }`.

@@ -27,7 +27,7 @@ describe("Expo integration tests", () => {
 
   it("generates Android icons during prebuild", async () => {
     await runPrebuild("android");
-    await expect(path.join(fixtureBaseDir, "android")).toMatchAssetDir({
+    await expect(path.join(fixtureBaseDir, "android")).toMatchAssetDirSnapshot({
       imageThreshold: 0.1,
       filter: regex("^android/app/src/main/res/[^/]+/ic_launcher"),
     });
@@ -35,7 +35,7 @@ describe("Expo integration tests", () => {
 
   it.skipIf(process.platform === "win32")("generates iOS icons during prebuild", async () => {
     await runPrebuild("ios");
-    await expect(path.join(fixtureBaseDir, "ios")).toMatchAssetDir({
+    await expect(path.join(fixtureBaseDir, "ios")).toMatchAssetDirSnapshot({
       imageThreshold: 0.1,
       filter: regex("^ios/[^/]+/Images\\.xcassets/AppIcon\\.appiconset/"),
     });

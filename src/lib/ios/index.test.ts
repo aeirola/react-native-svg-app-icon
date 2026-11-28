@@ -43,7 +43,7 @@ describe("ios/index", () => {
         // Files are generated and written to disk
       }
 
-      await expect(baseDir).toMatchAssetDir();
+      await expect(baseDir).toMatchAssetDirSnapshot();
     });
   });
 });

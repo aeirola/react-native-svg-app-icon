@@ -1,4 +1,4 @@
+import { toMatchAssetDir, toMatchAssetDirSnapshot } from "./matchers/asset-dir";
 import { expect } from "vitest";
-import { toMatchAssetDir } from "./matchers/asset-dir";
 
-expect.extend({ toMatchAssetDir });
+expect.extend({ toMatchAssetDir, toMatchAssetDirSnapshot });

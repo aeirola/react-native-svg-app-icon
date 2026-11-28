@@ -42,7 +42,7 @@ describe("android/adaptive-icons", () => {
       }
 
       // Verify XML files (vector drawables and adaptive icon manifests)
-      await expect(baseDir).toMatchAssetDir();
+      await expect(baseDir).toMatchAssetDirSnapshot();
     });
 
     it("falls back to PNG when vector drawable conversion fails", async () => {
@@ -71,7 +71,7 @@ describe("android/adaptive-icons", () => {
       // Verify all generated files against expected
       // The expected directory contains both XML (for background vector drawable + manifests)
       // and PNG files (for foreground that failed vector conversion)
-      await expect(baseDir).toMatchAssetDir({
+      await expect(baseDir).toMatchAssetDirSnapshot({
         imageThreshold: 0.1,
       });
     });

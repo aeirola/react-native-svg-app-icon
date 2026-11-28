@@ -79,7 +79,7 @@ describe("integration tests", () => {
       );
     }
 
-    await expect(fixtureDir).toMatchAssetDir({
+    await expect(fixtureDir).toMatchAssetDirSnapshot({
       imageThreshold: imageThreshold,
       generatedAfter: generationStartTime,
     });

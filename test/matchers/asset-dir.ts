@@ -9,33 +9,47 @@ export type AssetDirOptions = {
   filter?: RegExp;
 };
 
+export async function toMatchAssetDirSnapshot(
+  this: MatcherState,
+  baseDir: string,
+  options: AssetDirOptions = {},
+): Promise<SyncMatcherResult> {
+  if (this.isNot) {
+    throw new Error("toMatchAssetDirSnapshot cannot be used with .not");
+  }
+
+  const updateState = this.snapshotState.snapshotUpdateState;
+  const outputDir = path.join(baseDir, "output");
+  const expectedDir = path.join(baseDir, "expected");
+
+  if (updateState === "all" || (updateState === "new" && !(await entryExists(expectedDir)))) {
+    const generatedFiles = await listGeneratedFiles(outputDir, options);
+    if (updateState === "all") {
+      await fse.remove(expectedDir);
+    }
+    await fse.ensureDir(expectedDir);
+    for (const file of generatedFiles) {
+      const destination = path.join(expectedDir, file);
+      await fse.ensureDir(path.dirname(destination));
+      await fse.copyFile(path.join(outputDir, file), destination);
+    }
+  }
+
+  return toMatchAssetDir.call(this, baseDir, options);
+}
+
 export async function toMatchAssetDir(
   this: MatcherState,
   baseDir: string,
   options: AssetDirOptions = {},
 ): Promise<SyncMatcherResult> {
-  const { imageThreshold = 0, generatedAfter, filter } = options;
+  const { imageThreshold = 0 } = options;
   const outputDir = path.join(baseDir, "output");
   const expectedDir = path.join(baseDir, "expected");
   const diffDir = path.join(baseDir, "diff");
 
-  let generatedFiles = await listDirectoryFiles(outputDir);
+  const generatedFiles = await listGeneratedFiles(outputDir, options);
   const expectedFiles = await listDirectoryFiles(expectedDir);
-
-  if (filter) {
-    generatedFiles = generatedFiles.filter((file) => filter.test(file.split(path.sep).join("/")));
-  }
-
-  if (generatedAfter) {
-    const recentFiles: string[] = [];
-    for (const file of generatedFiles) {
-      const stats = await fse.stat(path.join(outputDir, file));
-      if (stats.mtime > generatedAfter) {
-        recentFiles.push(file);
-      }
-    }
-    generatedFiles = recentFiles;
-  }
 
   if (!this.equals(generatedFiles, expectedFiles)) {
     return {
@@ -104,6 +118,42 @@ export async function toMatchAssetDir(
   };
 }
 
+async function entryExists(filePath: string): Promise<boolean> {
+  try {
+    await fse.lstat(filePath);
+    return true;
+  } catch (error) {
+    if (error instanceof Error && "code" in error && error.code === "ENOENT") {
+      return false;
+    }
+    throw error;
+  }
+}
+
+async function listGeneratedFiles(outputDir: string, options: AssetDirOptions): Promise<string[]> {
+  const { generatedAfter, filter } = options;
+  let generatedFiles = await listDirectoryFiles(outputDir);
+
+  if (filter) {
+    generatedFiles = generatedFiles.filter(
+      (file) => file.split(path.sep).join("/").search(filter) !== -1,
+    );
+  }
+
+  if (generatedAfter) {
+    const recentFiles: string[] = [];
+    for (const file of generatedFiles) {
+      const stats = await fse.stat(path.join(outputDir, file));
+      if (stats.mtime > generatedAfter) {
+        recentFiles.push(file);
+      }
+    }
+    generatedFiles = recentFiles;
+  }
+
+  return generatedFiles;
+}
+
 async function listDirectoryFiles(directory: string): Promise<string[]> {
   const entries = await fse.readdir(directory, {
     withFileTypes: true,
@@ -112,5 +162,6 @@ async function listDirectoryFiles(directory: string): Promise<string[]> {
 
   return entries
     .filter((entry) => entry.isFile())
-    .map((entry) => path.join(path.relative(directory, entry.parentPath), entry.name));
+    .map((entry) => path.join(path.relative(directory, entry.parentPath), entry.name))
+    .sort();
 }
