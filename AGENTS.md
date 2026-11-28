@@ -68,9 +68,11 @@ beforeAll(async () => {
 
 it("generates expected output", async () => {
   // ... run generation into baseDir/output/ ...
-  await expect(baseDir).toMatchAssetDir({ imageThreshold: 0.1 });
+  await expect(baseDir).toMatchAssetDirSnapshot({ imageThreshold: 0.1 });
 });
 ```
+
+**Updating generated output snapshots**: When an intentional change affects generated assets, update the affected tests with `npx vitest run <test-file> --update` and review the resulting `expected/` changes. Build first with `npm run prepare` for integration tests. The snapshot matcher replaces the affected `expected/` directories; do not overwrite external reference images such as the Android legacy icon fixtures, which use `toMatchAssetDir` instead.
 
 ### Build Artifacts
 
