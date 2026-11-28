@@ -15,6 +15,7 @@ Tests use **Vitest** with extended timeouts (`testTimeout: 60s`) for resource-in
 
 - [asset-dir.ts](matchers/asset-dir.ts) - `await expect(baseDir).toMatchAssetDir(options)`: compares files in `output/` against `expected/`. PNGs use pixelmatch and generate visual diffs; JSON is compared by content and other files as exact text. Options include `imageThreshold`, `generatedAfter`, and `filter` (matched independently against forward-slash relative paths in `output/`, without modifying the regexp).
 - `await expect(baseDir).toMatchAssetDirSnapshot(options)` performs the same comparisons and follows Vitest snapshot update mode: `new` creates the expected directory only if it is missing, `all` replaces it with the selected output files, and `none` does not write expected files. Negation is not supported. These asset files are not tracked in Vitest's snapshot summary.
+- [image.ts](matchers/image.ts) - `await expect(generated).toMatchImage(expected, options)` compares image paths or Sharp instances. Options are passed to pixelmatch and may include `diffOutputPath`; `threshold` defaults to 0 and is both the pixel sensitivity and maximum mismatch ratio.
 
 ## Test Utilities (`test/utils/`)
 

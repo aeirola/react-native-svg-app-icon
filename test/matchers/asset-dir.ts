@@ -1,7 +1,7 @@
 import * as fse from "fs-extra";
 import * as path from "node:path";
 import type { MatcherState, SyncMatcherResult } from "vitest";
-import sharpmatch from "../utils/sharpmatch";
+import { toMatchImage } from "./image";
 
 export type AssetDirOptions = {
   imageThreshold?: number;
@@ -43,7 +43,7 @@ export async function toMatchAssetDir(
   baseDir: string,
   options: AssetDirOptions = {},
 ): Promise<SyncMatcherResult> {
-  const { imageThreshold = 0 } = options;
+  const { imageThreshold } = options;
   const outputDir = path.join(baseDir, "output");
   const expectedDir = path.join(baseDir, "expected");
   const diffDir = path.join(baseDir, "diff");
@@ -67,16 +67,12 @@ export async function toMatchAssetDir(
 
     switch (path.extname(relativePath).toLowerCase()) {
       case ".png": {
-        const { mismatchRatio } = await sharpmatch(outputPath, expectedPath, {
+        const result = await toMatchImage.call(this, outputPath, expectedPath, {
           threshold: imageThreshold,
           diffOutputPath: diffPath,
         });
-        if (!(mismatchRatio <= imageThreshold)) {
-          return {
-            pass: false,
-            message: () =>
-              `Image mismatch: ${(mismatchRatio * 100).toFixed(2)}% of pixels differ (threshold: ${(imageThreshold * 100).toFixed(2)}%). See diff at ${diffPath}`,
-          };
+        if (!result.pass) {
+          return result;
         }
         break;
       }
