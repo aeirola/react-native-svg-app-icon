@@ -8,11 +8,12 @@ Tests use **Vitest** with extended timeouts (`testTimeout: 60s`) for resource-in
 - `test/integration/` - End-to-end CLI tests
 - `test/assets/` - Shared SVG fixture inputs (e.g., `react-icon.svg`, `text-icon.svg`)
 - `src/**/*.test.ts` - Unit tests co-located with source files
+- `test/matchers/*.test.ts` - Custom matcher tests
 - `src/**/*.test.assets/` - Fixture directories for unit tests
 
 ## Test Utilities (`test/utils/`)
 
-- [file-comparison.ts](utils/file-comparison.ts) - `verifyGeneratedFiles(baseDir, options)`: auto-discovers files in `expected/` and compares against `output/`. PNG comparison via pixelmatch (with visual diff generation), parsed JSON comparison, or exact text match. Optional `filter` regexp (matched against forward-slash relative paths) restricts which generated output files are considered (e.g. Expo prebuild, where most generated files are unrelated to icons).
+- [asset-dir.ts](matchers/asset-dir.ts) - `await expect(baseDir).toMatchAssetDir(options)`: compares files in `output/` against `expected/`. PNGs use pixelmatch and generate visual diffs; JSON is compared by content and other files as exact text. Options include `imageThreshold`, `generatedAfter`, and `filter` (matched against forward-slash relative paths in `output/`).
 - [sharpmatch.ts](utils/sharpmatch.ts) - Pixel-by-pixel image comparison using Sharp and pixelmatch. Generates diff PNG when `diffOutputPath` provided.
 - [command-runner.ts](utils/command-runner.ts) - `runCommand(command, args, options)`: runs a child process and captures stdout, stderr, and exit code.
 - [cli-runner.ts](utils/cli-runner.ts) - `runCli(args, options)`: spawns CLI as a separate Node process. Returns `{ stdout, stderr, exitCode }`.
@@ -44,6 +45,6 @@ Each test copies input files to an output directory, runs the CLI, then verifies
 ```bash
 npm test              # All checks: lint + types + unit + integration tests
 npm run test:fix      # Auto-fix lint/format first, then run all checks
-npm run test:unit     # Unit tests only (src/)
+npm run test:unit     # Unit and matcher tests
 npm run test:integration  # Build + integration tests (test/integration/)
 ```

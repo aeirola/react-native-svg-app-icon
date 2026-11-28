@@ -68,7 +68,7 @@ beforeAll(async () => {
 
 it("generates expected output", async () => {
   // ... run generation into baseDir/output/ ...
-  await verifyGeneratedFiles(baseDir, { imageThreshold: 0.1 });
+  await expect(baseDir).toMatchAssetDir({ imageThreshold: 0.1 });
 });
 ```
 

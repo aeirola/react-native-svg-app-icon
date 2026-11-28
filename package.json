@@ -40,7 +40,7 @@
     "test:lint:format": "oxfmt --check",
     "test:lint:style": "oxlint",
     "test:lint:types": "tsc",
-    "test:unit": "vitest run src/",
+    "test:unit": "vitest run src/ test/matchers/",
     "test:integration": "npm run prepare && vitest run test/integration/"
   },
   "dependencies": {

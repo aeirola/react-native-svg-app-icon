@@ -1,12 +1,11 @@
 import * as input from "../../util/input";
 import * as path from "node:path";
-import { beforeAll, beforeEach, describe, it } from "vitest";
+import { beforeAll, beforeEach, describe, expect, it } from "vitest";
 import type { ResolvedConfig } from "../config";
 
 import { cleanupTestOutput } from "../../../../test/utils/cleanup";
 import { generateLegacySquareIcons } from "./square-icons";
 import { makeContext } from "../../../../test/utils/context";
-import { verifyGeneratedFiles } from "../../../../test/utils/file-comparison";
 
 describe("android/legacy/square-icons", () => {
   const baseDir = path.join(__dirname, "square-icons.test.assets");
@@ -39,7 +38,7 @@ describe("android/legacy/square-icons", () => {
       // Files are generated and written to disk
     }
 
-    await verifyGeneratedFiles(baseDir, {
+    await expect(baseDir).toMatchAssetDir({
       imageThreshold: 0.045,
     });
   });
