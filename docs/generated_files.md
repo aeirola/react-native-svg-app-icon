@@ -101,31 +101,19 @@ Android 7.1 included support for defining specifically circular launcher icons. 
 
 All iOS images follow the same square cropped shape without any transparency, with rounder corners produced by the platform. The source image is cropped according to the Android adaptive icon viewport (center 2/3), providing consistent icons across all platforms.
 
-Launcher, settings and spotlight icons are generated for all devices supported by React Native, meaning iPhones and iPads running iOS 9 or later.
+Launcher, settings, spotlight and notification icons are generated for iPhone and iPad as a universal "All Sizes" app icon set, matching the format created by Xcode 14 and later. Each size is rasterized separately from the SVG instead of being scaled from a single image.
 
-### iPhone
-
-![iOS iPhone icon](../test/integration/assets/normal/expected/ios/normal/Images.xcassets/AppIcon.appiconset/iphone-60@3x.png)
-![iOS iPhone icon](../test/integration/assets/normal/expected/ios/normal/Images.xcassets/AppIcon.appiconset/iphone-60@2x.png)
-![iOS iPhone icon](../test/integration/assets/normal/expected/ios/normal/Images.xcassets/AppIcon.appiconset/iphone-40@3x.png)
-![iOS iPhone icon](../test/integration/assets/normal/expected/ios/normal/Images.xcassets/AppIcon.appiconset/iphone-29@3x.png)
-![iOS iPhone icon](../test/integration/assets/normal/expected/ios/normal/Images.xcassets/AppIcon.appiconset/iphone-40@2x.png)
-![iOS iPhone icon](../test/integration/assets/normal/expected/ios/normal/Images.xcassets/AppIcon.appiconset/iphone-20@3x.png)
-![iOS iPhone icon](../test/integration/assets/normal/expected/ios/normal/Images.xcassets/AppIcon.appiconset/iphone-29@2x.png)
-![iOS iPhone icon](../test/integration/assets/normal/expected/ios/normal/Images.xcassets/AppIcon.appiconset/iphone-20@2x.png)
-
-### iPad
-
-![iOS iPad icon](../test/integration/assets/normal/expected/ios/normal/Images.xcassets/AppIcon.appiconset/ipad-83.5@2x.png)
-![iOS iPad icon](../test/integration/assets/normal/expected/ios/normal/Images.xcassets/AppIcon.appiconset/ipad-76@2x.png)
-![iOS iPad icon](../test/integration/assets/normal/expected/ios/normal/Images.xcassets/AppIcon.appiconset/ipad-40@2x.png)
-![iOS iPad icon](../test/integration/assets/normal/expected/ios/normal/Images.xcassets/AppIcon.appiconset/ipad-76@1x.png)
-![iOS iPad icon](../test/integration/assets/normal/expected/ios/normal/Images.xcassets/AppIcon.appiconset/ipad-29@2x.png)
-![iOS iPad icon](../test/integration/assets/normal/expected/ios/normal/Images.xcassets/AppIcon.appiconset/ipad-40@1x.png)
-![iOS iPad icon](../test/integration/assets/normal/expected/ios/normal/Images.xcassets/AppIcon.appiconset/ipad-20@2x.png)
-![iOS iPad icon](../test/integration/assets/normal/expected/ios/normal/Images.xcassets/AppIcon.appiconset/ipad-29@1x.png)
-![iOS iPad icon](../test/integration/assets/normal/expected/ios/normal/Images.xcassets/AppIcon.appiconset/ipad-20@1x.png)
+![iOS icon](../test/integration/assets/normal/expected/ios/normal/Images.xcassets/AppIcon.appiconset/App-Icon-60x60@3x.png)
+![iOS icon](../test/integration/assets/normal/expected/ios/normal/Images.xcassets/AppIcon.appiconset/App-Icon-60x60@2x.png)
+![iOS icon](../test/integration/assets/normal/expected/ios/normal/Images.xcassets/AppIcon.appiconset/App-Icon-83.5x83.5@2x.png)
+![iOS icon](../test/integration/assets/normal/expected/ios/normal/Images.xcassets/AppIcon.appiconset/App-Icon-76x76@2x.png)
+![iOS icon](../test/integration/assets/normal/expected/ios/normal/Images.xcassets/AppIcon.appiconset/App-Icon-68x68@2x.png)
+![iOS icon](../test/integration/assets/normal/expected/ios/normal/Images.xcassets/AppIcon.appiconset/App-Icon-64x64@3x.png)
+![iOS icon](../test/integration/assets/normal/expected/ios/normal/Images.xcassets/AppIcon.appiconset/App-Icon-40x40@3x.png)
+![iOS icon](../test/integration/assets/normal/expected/ios/normal/Images.xcassets/AppIcon.appiconset/App-Icon-38x38@3x.png)
+![iOS icon](../test/integration/assets/normal/expected/ios/normal/Images.xcassets/AppIcon.appiconset/App-Icon-29x29@3x.png)
+![iOS icon](../test/integration/assets/normal/expected/ios/normal/Images.xcassets/AppIcon.appiconset/App-Icon-20x20@3x.png)
 
 ### Marketing icon
 
-![iOS marketing icon](../test/integration/assets/normal/expected/ios/normal/Images.xcassets/AppIcon.appiconset/ios-marketing-1024@1x.png)
+![iOS marketing icon](../test/integration/assets/normal/expected/ios/normal/Images.xcassets/AppIcon.appiconset/App-Icon-1024x1024@1x.png)

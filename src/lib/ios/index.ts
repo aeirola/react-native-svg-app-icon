@@ -5,25 +5,24 @@ import { type IosConfig, type ResolvedConfig, getConfig } from "./config";
 import type { Context } from "../util/context";
 import { prepareForInlining } from "../util/svg";
 
+// Matches the "All Sizes" iOS app icon set Xcode generates (Xcode 14 and later).
 const iosIcons = [
-  { idiom: "iphone", scale: 2, size: 20 },
-  { idiom: "iphone", scale: 3, size: 20 },
-  { idiom: "iphone", scale: 2, size: 29 },
-  { idiom: "iphone", scale: 3, size: 29 },
-  { idiom: "iphone", scale: 2, size: 40 },
-  { idiom: "iphone", scale: 3, size: 40 },
-  { idiom: "iphone", scale: 2, size: 60 },
-  { idiom: "iphone", scale: 3, size: 60 },
-  { idiom: "ipad", scale: 1, size: 20 },
-  { idiom: "ipad", scale: 2, size: 20 },
-  { idiom: "ipad", scale: 1, size: 29 },
-  { idiom: "ipad", scale: 2, size: 29 },
-  { idiom: "ipad", scale: 1, size: 40 },
-  { idiom: "ipad", scale: 2, size: 40 },
-  { idiom: "ipad", scale: 1, size: 76 },
-  { idiom: "ipad", scale: 2, size: 76 },
-  { idiom: "ipad", scale: 2, size: 83.5 },
-  { idiom: "ios-marketing", scale: 1, size: 1024 },
+  { scale: 2, size: 20 },
+  { scale: 3, size: 20 },
+  { scale: 2, size: 29 },
+  { scale: 3, size: 29 },
+  { scale: 2, size: 38 },
+  { scale: 3, size: 38 },
+  { scale: 2, size: 40 },
+  { scale: 3, size: 40 },
+  { scale: 2, size: 60 },
+  { scale: 3, size: 60 },
+  { scale: 2, size: 64 },
+  { scale: 3, size: 64 },
+  { scale: 2, size: 68 },
+  { scale: 2, size: 76 },
+  { scale: 2, size: 83.5 },
+  { scale: 1, size: 1024 },
 ];
 
 export { IosConfig } from "./config";
@@ -97,8 +96,9 @@ async function* generateManifest(context: Context<ResolvedConfig>): AsyncIterabl
     () => ({
       images: iosIcons.map((icon) => ({
         filename: getIconFilename(icon),
-        idiom: icon.idiom,
-        scale: `${icon.scale}x`,
+        idiom: "universal",
+        platform: "ios",
+        ...(icon.size === 1024 ? {} : { scale: `${icon.scale}x` }),
         size: `${icon.size}x${icon.size}`,
       })),
       info: {
@@ -110,6 +110,6 @@ async function* generateManifest(context: Context<ResolvedConfig>): AsyncIterabl
   );
 }
 
-function getIconFilename(icon: { idiom: string; size: number; scale: number }): string {
-  return `${icon.idiom}-${icon.size}@${icon.scale}x.png`;
+function getIconFilename(icon: { size: number; scale: number }): string {
+  return `App-Icon-${icon.size}x${icon.size}@${icon.scale}x.png`;
 }

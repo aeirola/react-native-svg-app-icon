@@ -18,20 +18,19 @@ iOS generation in [index.ts](index.ts) produces PNGs for all required sizes/scal
 
 ## Icon Sizes
 
-18 total variants covering all Apple devices:
+16 universal variants matching the "All Sizes" icon set Xcode 14+ generates (`idiom: universal`, `platform: ios`):
 
-- iPhone: 20, 29, 40, 60 at 2× and 3× scales
-- iPad: 20, 29, 40, 76 at 1× and 2× scales
-- iPad Pro: 83.5 at 2× scale
-- App Store: 1024 at 1× scale
+- 20, 29, 38, 40, 60, 64 at 2× and 3× scales
+- 68, 76, 83.5 at 2× scale
+- App Store: 1024 (no `scale` key in the manifest)
 
-Filename format: `{idiom}-{size}@{scale}x.png` (e.g., `iphone-60@3x.png`)
+Filename format: `App-Icon-{size}x{size}@{scale}x.png` (e.g., `App-Icon-60x60@3x.png`)
 
 ## Generation Process
 
 1. Builds composite SVG with background + foreground layers
 2. Generates PNGs at each required size/scale
-3. Generates `Contents.json` manifest with filename, idiom, scale, and size metadata for Xcode
+3. Generates `Contents.json` manifest with filename, idiom, platform, scale, and size metadata for Xcode
 
 ## Reference Documentation
 
