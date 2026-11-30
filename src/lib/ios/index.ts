@@ -6,24 +6,22 @@ import type { Context } from "../util/context";
 import { prepareForInlining } from "../util/svg";
 
 // Matches the "All Sizes" iOS app icon set Xcode generates (Xcode 14 and later).
-const iosIcons = [
-  { scale: 2, size: 20 },
-  { scale: 3, size: 20 },
-  { scale: 2, size: 29 },
-  { scale: 3, size: 29 },
-  { scale: 2, size: 38 },
-  { scale: 3, size: 38 },
-  { scale: 2, size: 40 },
-  { scale: 3, size: 40 },
-  { scale: 2, size: 60 },
-  { scale: 3, size: 60 },
-  { scale: 2, size: 64 },
-  { scale: 3, size: 64 },
-  { scale: 2, size: 68 },
-  { scale: 2, size: 76 },
-  { scale: 2, size: 83.5 },
-  { scale: 1, size: 1024 },
+const iosIconSizes: IosIconSize[] = [
+  { size: 20, scales: [2, 3] },
+  { size: 29, scales: [2, 3] },
+  { size: 38, scales: [2, 3] },
+  { size: 40, scales: [2, 3] },
+  { size: 60, scales: [2, 3] },
+  { size: 64, scales: [2, 3] },
+  { size: 68, scales: [2] },
+  { size: 76, scales: [2] },
+  { size: 83.5, scales: [2] },
+  { size: 1024 },
 ];
+
+type IosIconSize = { size: number; scales?: number[] };
+
+const iosIconFiles = getIconFiles(iosIconSizes);
 
 export { IosConfig } from "./config";
 
@@ -81,9 +79,9 @@ async function* generateImages(
       })),
       removeAlpha: true,
     },
-    iosIcons.map((icon) => ({
-      filePath: path.join(context.config.iosOutputPath, getIconFilename(icon)),
-      outputSize: icon.size * icon.scale,
+    iosIconFiles.map((icon) => ({
+      filePath: path.join(context.config.iosOutputPath, icon.filename),
+      outputSize: icon.size * (icon.scale ?? 1),
     })),
     context,
   );
@@ -94,11 +92,11 @@ async function* generateManifest(context: Context<ResolvedConfig>): AsyncIterabl
   yield* output.generateFile(
     fileName,
     () => ({
-      images: iosIcons.map((icon) => ({
-        filename: getIconFilename(icon),
+      images: iosIconFiles.map((icon) => ({
+        filename: icon.filename,
         idiom: "universal",
         platform: "ios",
-        ...(icon.size === 1024 ? {} : { scale: `${icon.scale}x` }),
+        ...(icon.scale === undefined ? {} : { scale: `${icon.scale}x` }),
         size: `${icon.size}x${icon.size}`,
       })),
       info: {
@@ -110,6 +108,22 @@ async function* generateManifest(context: Context<ResolvedConfig>): AsyncIterabl
   );
 }
 
-function getIconFilename(icon: { size: number; scale: number }): string {
-  return `App-Icon-${icon.size}x${icon.size}@${icon.scale}x.png`;
+function getIconFiles(
+  icons: IosIconSize[],
+): Array<{ size: number; scale: number | undefined; filename: string }> {
+  return icons.flatMap((icon) =>
+    (icon.scales ?? [undefined]).map((scale) => ({
+      size: icon.size,
+      scale,
+      filename: getIconFilename(icon.size, scale),
+    })),
+  );
+}
+
+/**
+ * Uses the same filename convention as Expo's iOS icon plugin:
+ * https://github.com/expo/expo/blob/main/packages/%40expo/prebuild-config/src/plugins/icons/withIosIcons.ts#L169
+ */
+function getIconFilename(size: number, scale = 1): string {
+  return `App-Icon-${size}x${size}@${scale}x.png`;
 }
