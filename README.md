@@ -19,7 +19,7 @@ are converted to platform-specific icons
 
 ![Android square](test/integration/assets/normal/expected/android/app/src/main/res/mipmap-xhdpi/ic_launcher.png)
 ![Android round](test/integration/assets/normal/expected/android/app/src/main/res/mipmap-xhdpi/ic_launcher_round.png)
-![iOS](test/integration/assets/normal/expected/ios/normal/Images.xcassets/AppIcon.appiconset/iphone-29@3x.png)
+![iOS](test/integration/assets/normal/expected/ios/normal/Images.xcassets/AppIcon.appiconset/App-Icon-29x29@3x.png)
 
 For more information on outputs, see the [generated files](docs/generated_files.md) docs.
 
@@ -108,9 +108,7 @@ This will generate all the required icons under the `android/` and `ios/` direct
   - `<app-name>/Images.xcassets/`
     - `AppIcon.appiconset/`
       - `Contents.json`
-      - `ios-*.png`
-      - `ipad-*.png`
-      - `iphone-*.png`
+      - `App-Icon-*.png`
 
 The generated android icon is named `ic_launcher` and `ic_launcher_round` according to react native template defaults, so they need to be referenced in your `AndroidManifest.xml` as `@mipmap/ic_launcher` and `@mipmap/ic_launcher_round`. The name of the iOS icon can be changed with the `iosOutputPath` option, if you are using some name other than the default.
 
