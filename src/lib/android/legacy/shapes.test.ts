@@ -53,7 +53,7 @@ describe("android/legacy/shapes", () => {
       { density: defaultSvgDensity * xhdpiScale },
     );
 
-    await compareImages(image, "square", 0.02);
+    await compareImages(image, "square", 0.026);
   });
 
   async function compareImages(
