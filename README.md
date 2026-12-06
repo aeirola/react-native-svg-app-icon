@@ -94,6 +94,7 @@ npx react-native-svg-app-icon
 This will generate all the required icons under the `android/` and `ios/` directories.
 
 - `android/`
+  - `app/src/main/ic_launcher-playstore.png`
   - `app/src/main/res/`
     - `drawable-anydpi-v26/`
       - `ic_launcher_background.xml`
@@ -119,6 +120,7 @@ If you generate the icons in a build step, such as npm [`prepare` script](https:
 ```gitignore
 # react-native-svg-app-icon
 android/app/src/*/res/*/ic_launcher*
+android/app/src/*/ic_launcher-playstore.*
 ios/*/*.xcassets/AppIcon.appiconset
 ```
 
