@@ -9,6 +9,7 @@ Features include:
 - iOS – PNG icon generation
 - Android – vector drawable adaptive icon generation with PNG fallback
 - Android pre 8.0 – legacy square and circular icon generation
+- Google Play Store - Icon asset for store publishing
 
 Source foreground and background images
 
