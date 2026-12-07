@@ -97,6 +97,13 @@ Android 7.1 included support for defining specifically circular launcher icons. 
 ![Android hdpi legacy round](../test/integration/assets/normal/expected/android/app/src/main/res/mipmap-hdpi/ic_launcher_round.png)
 ![Android mdpi legacy round](../test/integration/assets/normal/expected/android/app/src/main/res/mipmap-mdpi/ic_launcher_round.png)
 
+### Google Play Store icon
+
+Single 512x512 PNG file for the Google Play listing. The background and
+foreground are combined and cropped according to Google Play design guidelines.
+
+`android/app/src/main/ic_launcher-playstore.png`
+
 ## iOS
 
 All iOS images follow the same square cropped shape without any transparency, with rounder corners produced by the platform. The source image is cropped according to the Android adaptive icon viewport (center 2/3), providing consistent icons across all platforms.

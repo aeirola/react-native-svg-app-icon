@@ -76,4 +76,5 @@ yarn-error.log
 
 # react-native-svg-app-icon
 android/app/src/*/res/*/ic_launcher*
+android/app/src/*/ic_launcher-playstore.*
 ios/*/*.xcassets/AppIcon.appiconset

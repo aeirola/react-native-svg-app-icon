@@ -29,7 +29,7 @@ describe("Expo integration tests", () => {
     await runPrebuild("android");
     await expect(path.join(fixtureBaseDir, "android")).toMatchAssetDirSnapshot({
       imageThreshold: 0.1,
-      filter: regex("^android/app/src/main/res/[^/]+/ic_launcher"),
+      filter: regex("^android/app/src/main(/res/[^/]+)?/ic_launcher"),
     });
   });
 
