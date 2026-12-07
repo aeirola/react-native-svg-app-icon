@@ -28,6 +28,7 @@ const configFlags: {
   platforms: ["--platforms <platforms...>", "platforms for which to generate icons"],
   force: ["-f, --force", "overwrite existing newer files"],
   androidOutputPath: ["--android-output-path <path>", "android output path"],
+  playstoreIconPath: ["--playstore-icon-path <path|false>", "Play Store icon output path or false"],
   iosOutputPath: ["--ios-output-path <path>", "ios output path"],
   logLevel: ["--log-level <level>", "log level"],
 };
@@ -115,6 +116,10 @@ function readCliArgs(args: string[]): Partial<ResolvedConfig> {
   for (const opt of CliConfig.props) {
     const optMeta = opt.value.meta;
     const cliOption = new commander.Option(...configFlags[opt.key]);
+
+    if (opt.key === "playstoreIconPath") {
+      cliOption.argParser((value: string) => (value === "false" ? false : value));
+    }
 
     if (optMeta.default !== undefined) {
       cliOption.default(optMeta.default);

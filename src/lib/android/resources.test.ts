@@ -1,12 +1,14 @@
 import * as path from "node:path";
 import { describe, expect, it } from "vitest";
 
+import type { ResolvedConfig } from "./config";
 import { getIconPath } from "./resources";
 
 describe("android/resources", () => {
   describe("getIconPath", () => {
-    const config = {
+    const config: ResolvedConfig = {
       androidOutputPath: path.join("/android", "res"),
+      playstoreIconPath: false,
     };
 
     it("generates correct mipmap path with density", () => {
@@ -39,8 +41,9 @@ describe("android/resources", () => {
     });
 
     it("uses custom output path from config", () => {
-      const customConfig = {
+      const customConfig: ResolvedConfig = {
         androidOutputPath: path.join("/custom", "path"),
+        playstoreIconPath: false,
       };
       const result = getIconPath(customConfig, "mipmap", { density: "hdpi" }, "icon.png");
 

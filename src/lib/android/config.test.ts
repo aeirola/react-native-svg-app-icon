@@ -28,5 +28,38 @@ describe("android/config", () => {
 
       expect(config.androidOutputPath).toBe(androidOutputPath);
     });
+
+    it("resolves the default playstoreIconPath next to androidOutputPath", async ({ tmpDir }) => {
+      const config = getConfig({
+        androidOutputPath: path.join("android", "app", "src", "main", "res"),
+        projectRoot: tmpDir,
+      });
+
+      expect(config.playstoreIconPath).toBe(
+        path.join(tmpDir, "android", "app", "src", "main", "ic_launcher-playstore.png"),
+      );
+    });
+
+    it("resolves a custom playstoreIconPath relative to projectRoot", async ({ tmpDir }) => {
+      const config = getConfig({
+        androidOutputPath: "./android/app/src/main/res",
+        playstoreIconPath: "./fastlane/metadata/android/en-US/images/icon.png",
+        projectRoot: tmpDir,
+      });
+
+      expect(config.playstoreIconPath).toBe(
+        path.join(tmpDir, "fastlane", "metadata", "android", "en-US", "images", "icon.png"),
+      );
+    });
+
+    it("preserves false to disable playstore icon generation", async ({ tmpDir }) => {
+      const config = getConfig({
+        androidOutputPath: "./android/app/src/main/res",
+        playstoreIconPath: false,
+        projectRoot: tmpDir,
+      });
+
+      expect(config.playstoreIconPath).toBe(false);
+    });
   });
 });

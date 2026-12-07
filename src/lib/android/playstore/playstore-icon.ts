@@ -1,9 +1,7 @@
 import * as input from "../../util/input";
 import * as output from "../../util/output";
-import * as path from "node:path";
 import type { Context } from "../../util/context";
 import type { ResolvedConfig } from "../config";
-import { launcherName } from "../resources";
 import { prepareForInlining } from "../../util/svg";
 
 /**
@@ -43,6 +41,10 @@ export async function* generatePlaystoreIcon(
   fileInput: input.FileInput,
   context: Context<ResolvedConfig>,
 ): AsyncIterable<string> {
+  if (context.config.playstoreIconPath === false) {
+    return;
+  }
+
   yield* output.generatePngs(
     {
       image: input.mapInput(fileInput, (inputData) => ({
@@ -60,11 +62,7 @@ export async function* generatePlaystoreIcon(
     },
     [
       {
-        filePath: path.join(
-          context.config.androidOutputPath,
-          "..",
-          `${launcherName}-playstore.png`,
-        ),
+        filePath: context.config.playstoreIconPath,
         outputSize: playstoreIconSize,
       },
     ],
