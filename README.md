@@ -191,7 +191,7 @@ Supported configuration values are
 | `platforms`               | `["android", "ios"]`                                  | Array of platforms for which application launcher icons should be generated. Possible values are `android` and `ios`.                                                |
 | `force`                   | `false`                                               | When `true`, output files will always be written even if they are newer than the input files.                                                                        |
 | `androidOutputPath`       | `./android/app/src/main/res`                          | Where to place generated Android icons, can be used for flavor-specific icon generation                                                                              |
-| `playstoreIconOutputPath` | `${androidOutputPath}/../ic_launcher-playstore.png` | Output path for the Google Play listing icon. Set to `false` to disable generation. |
+| `playstoreIconOutputPath` | `${androidOutputPath}/../ic_launcher-playstore.png`   | Output path for the Google Play listing icon. Set to `false` to disable generation.                                                                                  |
 | `iosOutputPath`           | `./ios/<app-name>/Images.xcassets/AppIcon.appiconset` | Where to place generated iOS icons. Uses `name` field from `app.json` if available, otherwise defaults to first target with an Images.xcassets folder                |
 | `logLevel`                | `"info"`                                              | Controls the verbosity of logging output. Possible values are `silent`, `error`, `warn`, `info`, and `debug`.                                                        |
 
