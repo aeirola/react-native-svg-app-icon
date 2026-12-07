@@ -35,7 +35,7 @@ describe("android/playstore/playstore-icon", () => {
   it("generates playstore icon matching reference image", async () => {
     const context = makeContext<ResolvedConfig>({
       androidOutputPath: path.join(baseDir, "output", "res"),
-      playstoreIconPath: path.join(baseDir, "output", "ic_launcher-playstore.png"),
+      playstoreIconOutputPath: path.join(baseDir, "output", "ic_launcher-playstore.png"),
       projectRoot: baseDir,
     });
 
@@ -50,7 +50,7 @@ describe("android/playstore/playstore-icon", () => {
     const filePath = path.join(tmpDir, "custom-output", "icon.png");
     const context = makeContext<ResolvedConfig>({
       androidOutputPath: path.join(tmpDir, "android", "res"),
-      playstoreIconPath: filePath,
+      playstoreIconOutputPath: filePath,
       projectRoot: tmpDir,
     });
 
@@ -65,7 +65,7 @@ describe("android/playstore/playstore-icon", () => {
     const outputPath = path.join(baseDir, "disabled-output", "ic_launcher-playstore.png");
     const context = makeContext<ResolvedConfig>({
       androidOutputPath: path.join(baseDir, "disabled-output", "res"),
-      playstoreIconPath: false,
+      playstoreIconOutputPath: false,
       projectRoot: baseDir,
     });
 

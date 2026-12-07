@@ -56,7 +56,7 @@ describe("cli/config", () => {
           foregroundPath: "./custom-icon.svg",
           platforms: ["android"],
           force: true,
-          playstoreIconPath: "./fastlane/icon.png",
+          playstoreIconOutputPath: "./fastlane/icon.png",
         },
       });
 
@@ -69,7 +69,7 @@ describe("cli/config", () => {
         platforms: ["android"],
         force: true,
         androidOutputPath: "./android/app/src/main/res",
-        playstoreIconPath: "./fastlane/icon.png",
+        playstoreIconOutputPath: "./fastlane/icon.png",
         logLevel: "info",
       });
     });
@@ -226,16 +226,16 @@ describe("cli/config", () => {
       });
     });
 
-    it("reads playstore-icon-path from CLI arguments", async ({ tmpDir: _tmpDir }) => {
+    it("reads playstore-icon-output-path from CLI arguments", async ({ tmpDir: _tmpDir }) => {
       const resolvedConfig = await resolveConfig([
         "node",
         "script.js",
-        "--playstore-icon-path",
+        "--playstore-icon-output-path",
         "./fastlane/icon.png",
       ]);
 
       expect(resolvedConfig).toMatchObject({
-        playstoreIconPath: "./fastlane/icon.png",
+        playstoreIconOutputPath: "./fastlane/icon.png",
       });
     });
 
@@ -243,12 +243,12 @@ describe("cli/config", () => {
       const resolvedConfig = await resolveConfig([
         "node",
         "script.js",
-        "--playstore-icon-path",
+        "--playstore-icon-output-path",
         "false",
       ]);
 
       expect(resolvedConfig).toMatchObject({
-        playstoreIconPath: false,
+        playstoreIconOutputPath: false,
       });
     });
 

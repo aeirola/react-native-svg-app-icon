@@ -31,7 +31,7 @@ describe("android/vector-drawable", () => {
       const outputPath = path.join(baseDir, "output");
       const context = makeContext<ResolvedConfig>({
         androidOutputPath: outputPath,
-        playstoreIconPath: false,
+        playstoreIconOutputPath: false,
         projectRoot: assetsPath,
       });
 
@@ -60,7 +60,7 @@ describe("android/vector-drawable", () => {
 
       const context = makeContext<ResolvedConfig>({
         androidOutputPath: outputPath,
-        playstoreIconPath: false,
+        playstoreIconOutputPath: false,
         projectRoot: assetsPath,
       });
 

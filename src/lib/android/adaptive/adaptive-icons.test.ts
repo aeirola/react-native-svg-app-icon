@@ -33,7 +33,7 @@ describe("android/adaptive-icons", () => {
 
       const context = makeContext<ResolvedConfig>({
         androidOutputPath: outputPath,
-        playstoreIconPath: false,
+        playstoreIconOutputPath: false,
         projectRoot: baseDir,
       });
 
@@ -61,7 +61,7 @@ describe("android/adaptive-icons", () => {
 
       const context = makeContext<ResolvedConfig>({
         androidOutputPath: outputPath,
-        playstoreIconPath: false,
+        playstoreIconOutputPath: false,
         projectRoot: baseDir,
       });
 

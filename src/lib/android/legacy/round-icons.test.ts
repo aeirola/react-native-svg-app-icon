@@ -32,7 +32,7 @@ describe("android/legacy/round-icons", () => {
     const outputPath = path.join(baseDir, "output");
     const context = makeContext<ResolvedConfig>({
       androidOutputPath: outputPath,
-      playstoreIconPath: false,
+      playstoreIconOutputPath: false,
       projectRoot: baseDir,
     });
 

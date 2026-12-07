@@ -31,7 +31,7 @@ describe("android/legacy/square-icons", () => {
   it("generates square icons matching reference images", async () => {
     const context = makeContext<ResolvedConfig>({
       androidOutputPath: path.join(baseDir, "output"),
-      playstoreIconPath: false,
+      playstoreIconOutputPath: false,
       projectRoot: baseDir,
     });
 

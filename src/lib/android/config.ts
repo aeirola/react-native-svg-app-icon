@@ -7,27 +7,27 @@ export const AndroidConfig = type.merge(
   BaseConfig,
   type({
     androidOutputPath: "string = './android/app/src/main/res'",
-    "playstoreIconPath?": "string | false",
+    "playstoreIconOutputPath?": "string | false",
   }),
 );
 
 export type AndroidConfig = typeof AndroidConfig.infer;
 export type ResolvedConfig = Pick<AndroidConfig, "androidOutputPath"> & {
-  playstoreIconPath: string | false;
+  playstoreIconOutputPath: string | false;
 };
 
 export function getConfig(config: AndroidConfig): ResolvedConfig {
   const androidOutputPath = path.resolve(config.projectRoot, config.androidOutputPath);
-  let playstoreIconPath: ResolvedConfig["playstoreIconPath"];
-  switch (typeof config.playstoreIconPath) {
+  let playstoreIconOutputPath: ResolvedConfig["playstoreIconOutputPath"];
+  switch (typeof config.playstoreIconOutputPath) {
     case "string":
-      playstoreIconPath = path.resolve(config.projectRoot, config.playstoreIconPath);
+      playstoreIconOutputPath = path.resolve(config.projectRoot, config.playstoreIconOutputPath);
       break;
     case "boolean":
-      playstoreIconPath = false;
+      playstoreIconOutputPath = false;
       break;
     case "undefined":
-      playstoreIconPath = path.resolve(
+      playstoreIconOutputPath = path.resolve(
         config.projectRoot,
         path.join(path.dirname(androidOutputPath), `${launcherName}-playstore.png`),
       );
@@ -36,6 +36,6 @@ export function getConfig(config: AndroidConfig): ResolvedConfig {
 
   return {
     androidOutputPath,
-    playstoreIconPath,
+    playstoreIconOutputPath,
   };
 }

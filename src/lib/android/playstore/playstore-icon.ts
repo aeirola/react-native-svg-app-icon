@@ -41,7 +41,7 @@ export async function* generatePlaystoreIcon(
   fileInput: input.FileInput,
   context: Context<ResolvedConfig>,
 ): AsyncIterable<string> {
-  if (context.config.playstoreIconPath === false) {
+  if (context.config.playstoreIconOutputPath === false) {
     return;
   }
 
@@ -62,7 +62,7 @@ export async function* generatePlaystoreIcon(
     },
     [
       {
-        filePath: context.config.playstoreIconPath,
+        filePath: context.config.playstoreIconOutputPath,
         outputSize: playstoreIconSize,
       },
     ],

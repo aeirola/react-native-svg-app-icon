@@ -175,7 +175,7 @@ Behaviour can be configured in the `app.json` under the `svgAppIcon` field. For 
     "platforms": ["ios"],
     "force": false,
     "androidOutputPath": "./android/app/src/main/res",
-    "playstoreIconPath": "./fastlane/metadata/android/en-US/images/icon.png",
+    "playstoreIconOutputPath": "./fastlane/metadata/android/en-US/images/icon.png",
     "iosOutputPath": "./ios/MyAppName/Images.xcassets/AppIcon.appiconset",
     "logLevel": "info"
   }
@@ -184,16 +184,16 @@ Behaviour can be configured in the `app.json` under the `svgAppIcon` field. For 
 
 Supported configuration values are
 
-| Field               | Default                                               | Description                                                                                                                                                          |
-| ------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `foregroundPath`    | `"./icon.svg"`                                        | Input file path for the foreground layer. File needs to exist, and may contain transparency.                                                                         |
-| `backgroundPath`    | `"./icon-background.svg"`                             | Input file path for the background layer. File doesn't need to exist, and will default to a fully white background. If the file exists, it needs to be fully opaque. |
-| `platforms`         | `["android", "ios"]`                                  | Array of platforms for which application launcher icons should be generated. Possible values are `android` and `ios`.                                                |
-| `force`             | `false`                                               | When `true`, output files will always be written even if they are newer than the input files.                                                                        |
-| `androidOutputPath` | `./android/app/src/main/res`                          | Where to place generated Android icons, can be used for flavor-specific icon generation                                                                              |
-| `playstoreIconPath` | `${androidOutputPath}/ic_launcher-playstore.png`        | Output path for the 512x512 Google Play listing icon, relative to the project root. Set to `false` to disable generation.                                            |
-| `iosOutputPath`     | `./ios/<app-name>/Images.xcassets/AppIcon.appiconset` | Where to place generated iOS icons. Uses `name` field from `app.json` if available, otherwise defaults to first target with an Images.xcassets folder                |
-| `logLevel`          | `"info"`                                              | Controls the verbosity of logging output. Possible values are `silent`, `error`, `warn`, `info`, and `debug`.                                                        |
+| Field                     | Default                                               | Description                                                                                                                                                          |
+| ------------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `foregroundPath`          | `"./icon.svg"`                                        | Input file path for the foreground layer. File needs to exist, and may contain transparency.                                                                         |
+| `backgroundPath`          | `"./icon-background.svg"`                             | Input file path for the background layer. File doesn't need to exist, and will default to a fully white background. If the file exists, it needs to be fully opaque. |
+| `platforms`               | `["android", "ios"]`                                  | Array of platforms for which application launcher icons should be generated. Possible values are `android` and `ios`.                                                |
+| `force`                   | `false`                                               | When `true`, output files will always be written even if they are newer than the input files.                                                                        |
+| `androidOutputPath`       | `./android/app/src/main/res`                          | Where to place generated Android icons, can be used for flavor-specific icon generation                                                                              |
+| `playstoreIconOutputPath` | `${androidOutputPath}/ic_launcher-playstore.png`      | Output path for the Google Play listing icon. Set to `false` to disable generation.                                                                                  |
+| `iosOutputPath`           | `./ios/<app-name>/Images.xcassets/AppIcon.appiconset` | Where to place generated iOS icons. Uses `name` field from `app.json` if available, otherwise defaults to first target with an Images.xcassets folder                |
+| `logLevel`                | `"info"`                                              | Controls the verbosity of logging output. Possible values are `silent`, `error`, `warn`, `info`, and `debug`.                                                        |
 
 Alternatively, the configuration parameters can also be set as CLI flags. See `react-native-svg-app-icon --help` for details.
 
@@ -201,7 +201,7 @@ Alternatively, the configuration parameters can also be set as CLI flags. See `r
 
 Pass options in the plugin entry in the Expo config, as shown in the [Expo setup](#expo). The plugin does not read the `svgAppIcon` field or CLI flags. Relative paths are resolved from the Expo project root.
 
-The plugin supports `foregroundPath`, `backgroundPath`, `platforms`, `androidOutputPath`, `playstoreIconPath`, and `iosOutputPath`. It always regenerates icons during prebuild, so `force` is not configurable. `logLevel` is a CLI option; the plugin reports warnings and errors through Expo.
+The plugin supports `foregroundPath`, `backgroundPath`, `platforms`, `androidOutputPath`, `playstoreIconOutputPath`, and `iosOutputPath`. It always regenerates icons during prebuild, so `force` is not configurable. `logLevel` is a CLI option; the plugin reports warnings and errors through Expo.
 
 For iOS, the default output is `ios/<project-name>/Images.xcassets/AppIcon.appiconset`. The plugin sets the Xcode target's app icon name to match the generated icon set when the output is a `<name>.appiconset` directory directly inside an `.xcassets` catalog under `ios/<project-name>/`. This applies to both the default and custom `iosOutputPath` values. For other paths, the plugin warns and leaves the Xcode setting unchanged.
 
