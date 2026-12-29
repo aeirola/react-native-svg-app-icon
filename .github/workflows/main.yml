@@ -10,49 +10,92 @@ on:
       - "v*"
 
 jobs:
-  test:
+  test-os:
     strategy:
       matrix:
-        os: [ubuntu-latest, macOS-latest, windows-latest]
-        node_version: [22, 24, 26]
-    name: Test ${{ matrix.os }} node${{ matrix.node_version }}
+        os: [ubuntu-26.04-arm, macos-latest, windows-11-arm]
+    name: Test OS ${{ matrix.os }}
     runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm pack --dry-run
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: test-outputs-${{ matrix.os }}
+          path: |
+            src/**/output/
+            src/**/diff/
+            test/integration/assets/*/output/
+            test/integration/assets/*/diff/
+
+  test-node:
+    strategy:
+      matrix:
+        node_version: [22, 24]
+    name: Test Node ${{ matrix.node_version }}
+    runs-on: ubuntu-26.04-arm
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node_version }}
           cache: npm
-          cache-dependency-path: |
-            package-lock.json
-            example-expo/package-lock.json
       - run: npm ci
       - run: npm test
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: test-outputs-${{ matrix.os }}-node${{ matrix.node_version }}
+          name: test-outputs-node${{ matrix.node_version }}
           path: |
             src/**/output/
             src/**/diff/
             test/integration/assets/*/output/
             test/integration/assets/*/diff/
-      - run: npm pack --dry-run
-      # React native example
+
+  example-rn:
+    name: Test React Native example
+    runs-on: ubuntu-26.04-arm
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci
       - working-directory: ./example-rn
         run: npm run icon
       - uses: actions/upload-artifact@v7
         with:
-          name: example-rn-${{ matrix.os }}-node${{ matrix.node_version }}
+          name: example-rn
           path: |
             example-rn/android/app/src/main/res/
             example-rn/ios/SvgAppIconExample/Images.xcassets/AppIcon.appiconset/
-      # expo example
+
+  example-expo:
+    name: Test Expo example
+    runs-on: ubuntu-26.04-arm
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            example-expo/package-lock.json
+      - run: npm ci
       - working-directory: ./example-expo
         run: npm ci
       - uses: actions/upload-artifact@v7
         with:
-          name: example-expo-${{ matrix.os }}-node${{ matrix.node_version }}
+          name: example-expo
           path: |
             example-expo/android/app/src/main/res/
             example-expo/ios/svgappiconexpoexample/Images.xcassets/AppIcon.appiconset/
